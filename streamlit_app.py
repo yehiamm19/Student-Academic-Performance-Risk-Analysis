@@ -197,6 +197,23 @@ h1, h2, h3, h4 {font-family: var(--serif); font-weight: 560; letter-spacing: -.0
     display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     font-size: .78rem; color: var(--muted);}
 
+/* Dark-theme safety: the page is always paper, so widget text stays ink */
+html {color-scheme: light !important;}
+body {background: var(--paper) !important;}
+.stApp input, .stApp textarea, .stApp [role="combobox"] {
+    color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important;
+    caret-color: var(--ink);}
+.stApp input::placeholder, .stApp textarea::placeholder {
+    color: var(--muted) !important; -webkit-text-fill-color: var(--muted) !important; opacity: 1;}
+[data-testid="stSelectboxVirtualDropdown"] {
+    background: var(--panel) !important; border: 1px solid var(--rule) !important;
+    border-radius: 2px !important;}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+    color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important;}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+[data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {
+    background: #efe8d9 !important;}
+
 /* Focus and motion */
 .stApp :focus-visible {outline: 2px solid var(--pine); outline-offset: 2px;}
 @media (prefers-reduced-motion: reduce) {* {animation: none !important; transition: none !important;}}
