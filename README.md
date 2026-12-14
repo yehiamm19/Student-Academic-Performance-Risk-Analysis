@@ -2,12 +2,15 @@
 
 An early-warning study on student outcomes: estimate a final grade, place it in a risk band, and describe behavior groups, all from information a school has before the first period ends.
 
+[![Live app](https://img.shields.io/badge/live%20app-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://student-academic-performance-risk-analysis-project-3.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.10-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.68-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![Dataset](https://img.shields.io/badge/dataset-CC%20BY%204.0-8F6A14)](https://creativecommons.org/licenses/by/4.0/)
 
 Built with Python, pandas, scikit-learn, Altair, and Streamlit.
+
+**[Open the live app →](https://student-academic-performance-risk-analysis-project-3.streamlit.app/)**
 
 ![The Prediction tab of the Streamlit app](docs/screenshots/prediction.jpeg)
 
@@ -217,6 +220,19 @@ Each one has a why, a how, and a test in Notebook 07.
 ## Honest limits
 
 Two schools, one course, no field-level timestamps. The holdout has only 20 grades below 10. Clustering is descriptive and depends on scaling. The assistant only knows the notes we wrote. A prediction here is a classroom estimate, not a judgment about a student.
+
+## Team
+
+| Name | Student ID |
+| --- | --- |
+| Sohaib Ahmed Yahya | 23101408 |
+| Ekram wael | 23101865 |
+| Rober Samy Thabet | 22100807 |
+| Sherif kilani | 22100371 |
+| Abdelrahman Mohamed Ibrahim | 23101417 |
+| yehia mohamed gaber | 23101609 |
+
+AIE323 Data Mining · Project 3
 
 ## Credit
 
