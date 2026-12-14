@@ -32,7 +32,7 @@ So: **how much can you say about a student's final Portuguese grade (G3, 0–20)
 | Subject | Portuguese language, secondary school |
 | Target | **`G3`**, final grade, **0–20** |
 | Source | UCI Machine Learning Repository, dataset 320 |
-|  dataset | [Student Performance Data Set]([https://www.kaggle.com/datasets/larsen0966/student-performance-data-set](https://archive.ics.uci.edu/dataset/320/student+performance)) |
+|  dataset | [Student Performance Data Set](https://archive.ics.uci.edu/dataset/320/student+performance) |
 | DOI | [10.24432/C5TG7T](https://doi.org/10.24432/C5TG7T) |
 | License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Citation | Cortez, P. (2008). *Student Performance* [Dataset]. UCI Machine Learning Repository. |
