@@ -232,7 +232,7 @@ Two schools, one course, no field-level timestamps. The holdout has only 20 grad
 | Abdelrahman Mohamed Ibrahim | 23101417 |
 | yehia mohamed gaber | 23101609 |
 
-AIE323 Data Mining · Project 3
+AIE323 Data Mining - Project 3 - Team 21
 
 ## Credit
 
