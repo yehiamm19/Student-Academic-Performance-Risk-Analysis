@@ -6,6 +6,21 @@
 
 Verified from a signed-out browser session: the page loads, the models fit, and all four tabs render without an error. Screenshots of each tab are in `docs/screenshots/`.
 
+## Google Colab copies
+
+The eight notebooks were uploaded to Google Drive (Colab Notebooks folder) so they open as proper notebooks with their saved outputs:
+
+- 01 Data Understanding: https://colab.research.google.com/drive/1_q93b8GytaiGObp4FRrj9oAb7J80Odyt
+- 02 Exploratory Data Analysis: https://colab.research.google.com/drive/1E1IL3FlLYL9zdYEHe_75R3Dgvhy9awUj
+- 03 Preprocessing and Feature Engineering: https://colab.research.google.com/drive/1aTkg2cYXCfe8D95vDcA9Oa2TQcr2sOri
+- 04 Classification Models: https://colab.research.google.com/drive/1On9iwk-92m_BjV-WAXQlFb_6DdB0qiZ2
+- 05 Regression Models: https://colab.research.google.com/drive/1v91O3_N23mVTIKvyAM__NW4f4RMa0-1R
+- 06 Student Behavior Clustering: https://colab.research.google.com/drive/1Ex1niIAVYrBeQ8uUJY5T2SQIm-JZ3_3G
+- 07 Assistant and Insights: https://colab.research.google.com/drive/1M7BS86h9xdJOMhKqB5GMCNGY40uHB5Ww
+- Project Overview: https://colab.research.google.com/drive/1WRSgWlUDEQmTJFOopoCo3seoVuXMQGnw
+
+Runtime note: open one notebook at a time. In the Files pane, upload `student-por.csv`, `student_preprocessing.py`, and `project_assistant.py` to `/content` (the same folder the notebook runs from) when the runtime is fresh, then Run all.
+
 ## 1. Publish the repository
 
 ```powershell
