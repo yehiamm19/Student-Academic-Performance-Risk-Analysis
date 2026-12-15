@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 import re
 
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, TfidfVectorizer
@@ -39,7 +40,7 @@ class ProjectNote:
 INSIGHTS = (
     ProjectNote(
         key="high-risk-recall",
-        title="Measure whether alerts catch students below the pass mark",
+        title="Measure whether alerts catch below-pass cases",
         search_text=(
             "high risk recall alert flagged missed detection catch false negative precision "
             "confusion matrix classifier caught holdout 1 of 20 5 percent 25 percent four "
@@ -61,8 +62,8 @@ INSIGHTS = (
         key="past-failures",
         title="Review prior course difficulties during intake",
         search_text=(
-            "prior past previous class failures failure code 0 1 2 3 history repeats academic "
-            "history intake outreach below pass rate 9.3 45.7 review"
+            "prior past previous class failures failure fail failed fails failing code 0 1 2 3 "
+            "history repeats academic history intake outreach below pass rate 9.3 45.7 review"
         ),
         evidence=(
             "A final grade below 10 occurred in 51 of 549 records with past-failure code 0 "
@@ -178,7 +179,8 @@ NOTES = (
         search_text=(
             "grade bands band risk categories labels boundaries cutoffs passing threshold pass "
             "mark 10 high risk near pass threshold lower risk risks counts 100 201 348 share "
-            "percentage students 15.4 31.0 53.6 below pass passed which grades"
+            "percentage students student 15.4 31.0 53.6 below pass passed failed fail fails "
+            "failing which grades how many students failed a student"
         ),
         evidence=(
             "Final grades of 0–9 map to High risk (100 records), 10–11 to Near pass threshold "
@@ -438,13 +440,33 @@ class ProjectAssistant:
         documents = [f"{note.title} {note.search_text}" for note in NOTES]
         self._index = self._vectorizer.fit_transform(documents)
         self._note_terms = [_content_terms(document) for document in documents]
+        self._vocabulary = set().union(*self._note_terms)
+
+    def _correct(self, token: str) -> str:
+        """Correct a misspelled query word when a close vocabulary word exists."""
+        if token in self._vocabulary or token.isdigit() or len(token) < 5:
+            return token
+        best, best_ratio = token, 0.0
+        for word in self._vocabulary:
+            if abs(len(word) - len(token)) > 2:
+                continue
+            ratio = SequenceMatcher(None, token, word).ratio()
+            if ratio > best_ratio:
+                best_ratio, best = ratio, word
+        return best if best_ratio >= 0.75 else token
 
     def find(self, question: str):
         """Return the closest supported note or None when the question has little overlap."""
-        query_terms = _content_terms(question)
-        if not question.strip() or not query_terms:
+        tokens = [
+            token for token in _WORD.findall(question.lower())
+            if len(token) > 1 and token not in ENGLISH_STOP_WORDS and token not in AUXILIARY_WORDS
+        ]
+        if not question.strip() or not tokens:
             return None
-        encoded = self._vectorizer.transform([question])
+        terms = [self._correct(token) for token in tokens]
+        query_terms = set(terms)
+        query = " ".join(terms)
+        encoded = self._vectorizer.transform([query])
         cosine = cosine_similarity(encoded, self._index)[0]
         overlap = [len(query_terms & terms) / len(query_terms) for terms in self._note_terms]
         ranked = [c + 0.45 * o for c, o in zip(cosine, overlap, strict=True)]
